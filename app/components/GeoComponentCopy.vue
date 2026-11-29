@@ -11,7 +11,7 @@ import { title } from 'valibot'
 //     maximumAge: 0,
 // }
 // Lav chart over hastighed, højde, distance, max hastighed, tid, heading,
-// accuracy i Plotly/Chart.js eller lign. evt. vha. PrimeVue eller DaisyUI.
+// accuracy i Plotly/Chart.js eller lign. evt. vha. Nuxt UI.
 // Opsæt en knap til at starte og stoppe målingerne.
 // Lav mulighed for at generere pdf med info fra sessionen.
 // Lav mulighed for at gemme sessionen i en database.

@@ -13,4 +13,6 @@ Discover our collection of interactive web applications and tools.
 - **Flag Quiz**: Test your geography knowledge  
 - **Gallery**: Browse our image collection
 
-[Get Started](/flagquiz){.btn .btn-primary}
+::u-button{to="/flagquiz"}
+Get Started
+::
