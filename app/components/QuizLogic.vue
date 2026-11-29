@@ -48,7 +48,7 @@
             >
               <UButton
                 block
-                class="btn btn-primary justify-center"
+                class="justify-center"
                 :disabled="isLoading"
                 @click="handleOptionClick(option)"
               >

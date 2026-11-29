@@ -2,8 +2,8 @@
 
 <template>
     <div class="flex flex-col mt-2">
-      <div class="card w-96 bg-base-100 shadow-xl justify-center self-center">
-        <div class="card-body items-center text-center">
+      <div class="flex flex-col rounded-xl w-96 bg-default shadow-xl justify-center self-center">
+        <div class="flex flex-auto flex-col gap-2 p-6 items-center text-center">
           <h1 class="text-3xl font-bold text-sky-600 mb-4">Flag Quiz</h1>
           <p class="mb-6">Test your knowledge of country flags from around the world!</p>
           
@@ -20,8 +20,8 @@
             </ul>
           </div>
           
-          <div class="card-actions">
-            <button class="btn btn-primary" @click="startQuiz">Start Quiz</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <UButton @click="startQuiz">Start Quiz</UButton>
           </div>
         </div>
       </div>
@@ -29,11 +29,11 @@
   </template>
   
   <script>
-  export default {
-    methods: {
-      startQuiz() {
-        this.$emit('start-quiz')
-      }
-    }
-  }
-  </script>
+export default {
+  methods: {
+    startQuiz() {
+      this.$emit('start-quiz')
+    },
+  },
+}
+</script>

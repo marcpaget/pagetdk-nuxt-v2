@@ -4,13 +4,13 @@
 
 <script setup>
 definePageMeta({
-  middleware: 'auth'
+  middleware: 'auth',
 })
 </script>
 
 
 <!-- // <template>
-//     <div class="card">
+//     <div class="flex flex-col rounded-xl">
 //         <Galleria :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" :circular="true" containerStyle="max-width: 640px" :showItemNavigators="true" :showItemNavigatorsOnHover="true">
 //             <template #item="slotProps">
 //                 <img :src="slotProps.item.itemImageSrc" :alt="slotProps.item.alt" style="width: 100%; display: block" />

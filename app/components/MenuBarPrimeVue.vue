@@ -1,5 +1,5 @@
 <template>
-    <div class="card">
+    <div class="flex flex-col rounded-xl">
         <Menubar :model="items">
             <template #item="{ item, props, hasSubmenu }">
                 <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
@@ -19,44 +19,43 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
-import { useRouter } from 'vue-router';
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const router = useRouter();
+const router = useRouter()
 
 const items = ref([
-    {
-        label: 'Projects',
-        icon: 'pi pi-palette',
-        items: [
-            {
-                label: 'Github Projects',
-                route: '/'
-            },
-            {
-                label: 'Geoinfo',
-                route: '/geoinfo'
-            },
-            {
-                label: 'Gallery',
-                route: '/gallery'
-            }
-        ]
-    },
-    {
-        label: 'Games',
-        icon: 'pi pi-palette',
-        items: [
-            {
-                label: 'Flagquiz',
-                route: '/flagquiz'
-            }
-            // {
-            //     label: 'Unstyled',
-            //     route: '/theming/unstyled'
-            // }
-        ]
-    },
-  
-]);
+  {
+    label: 'Projects',
+    icon: 'pi pi-palette',
+    items: [
+      {
+        label: 'Github Projects',
+        route: '/',
+      },
+      {
+        label: 'Geoinfo',
+        route: '/geoinfo',
+      },
+      {
+        label: 'Gallery',
+        route: '/gallery',
+      },
+    ],
+  },
+  {
+    label: 'Games',
+    icon: 'pi pi-palette',
+    items: [
+      {
+        label: 'Flagquiz',
+        route: '/flagquiz',
+      },
+      // {
+      //     label: 'Unstyled',
+      //     route: '/theming/unstyled'
+      // }
+    ],
+  },
+])
 </script>
