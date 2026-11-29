@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "NODE_OPTIONS='--max-old-space-size=6144' nuxt dev",
+    "dev": "NODE_OPTIONS='--max-old-space-size=6144' nuxt dev --host localhost",
     "build": "NODE_OPTIONS='--max-old-space-size=8192' nuxt build",
     "generate": "NODE_OPTIONS='--max-old-space-size=8192' nuxt generate",
     "preview": "nuxt preview",
@@ -15,11 +15,11 @@
     "drizzle:pull": "drizzle-kit pull",
     "drizzle:studio": "drizzle-kit studio",
     "build:pwa": "NODE_OPTIONS='--max-old-space-size=6144' nuxt build --pwa",
-    "dev:pwa": "NODE_OPTIONS='--max-old-space-size=6144' nuxt dev --pwa",
+    "dev:pwa": "NODE_OPTIONS='--max-old-space-size=6144' nuxt dev --pwa --host localhost",
     "generate:pwa": "NODE_OPTIONS='--max-old-space-size=6144' nuxt generate --pwa",
     "preview:pwa": "nuxt preview --pwa",
     "pwa:build": "npm run generate:pwa && npm run preview:pwa",
-    "pwa:dev": "NODE_OPTIONS='--max-old-space-size=6144' nuxt dev --pwa",
+    "pwa:dev": "NODE_OPTIONS='--max-old-space-size=6144' nuxt dev --pwa --host localhost",
     "prepare": "[ \"$VERCEL\" = \"1\" ] || [ \"$CI\" = \"true\" ] || husky",
     "lint": "biome lint .",
     "check": "biome check .",
@@ -118,7 +118,12 @@
   },
   "overrides": {
     "@vercel/nft": "^0.27.4",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "@nuxt/content": {
+      "zod": "4.6.7"
+    },
+    "minimatch": "11.0.4",
+    "postcss-selector-parser": "6.1.5"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
@@ -126,6 +131,8 @@
     "@parcel/watcher@2.5.6": true,
     "@sentry/cli@2.58.5": true,
     "@tsparticles/engine@3.9.1": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.2": true,
     "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
     "esbuild@0.28.2": true,
