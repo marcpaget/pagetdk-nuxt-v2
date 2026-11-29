@@ -93,6 +93,10 @@ export default {
       type: Number,
       default: 10,
     },
+    locale: {
+      type: String,
+      default: 'da',
+    },
   },
   emits: ['quiz-completed'],
   data() {
@@ -140,6 +144,7 @@ export default {
       this.currentFlag = ''
       try {
         const countries = await $fetch('/api/flagquiz/countries', {
+          query: { lang: this.locale },
           timeout: 20000,
           retry: 1,
           retryDelay: 500,

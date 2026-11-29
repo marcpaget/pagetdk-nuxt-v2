@@ -75,7 +75,7 @@
     "playwright-core": "^1.65.1",
     "tsx": "^4.23.15",
     "typescript": "6.0.3",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
@@ -103,6 +103,8 @@
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^1.0.0-rc.4",
+    "flag-icons": "^7.6.0",
+    "i18n-iso-countries": "^7.14.0",
     "nuxt": "^4.7.0",
     "nuxt-studio": "^1.8.2",
     "postgres": "^4.1.1",
@@ -117,11 +119,9 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "@vercel/nft": "^0.27.4",
     "@nuxt/content": {
       "zod": "4.6.7"
     },
-    "minimatch": "11.0.4",
     "postcss-selector-parser": "6.1.5",
     "typescript": "$typescript"
   },
