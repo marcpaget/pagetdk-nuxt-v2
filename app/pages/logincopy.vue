@@ -13,36 +13,40 @@ const signInWithPassword = async (e: Event) => {
     password: password.value,
   })
   if (error || !data.user) {
-    loginError.value = error?.message || 'Login failed. Please check your credentials.'
+    loginError.value =
+      error?.message || 'Login failed. Please check your credentials.'
     return
   }
   // Redirect to confirm page after successful login
-  await router.push({ path: '/confirm', query: { redirect: router.currentRoute.value.fullPath } })
+  await router.push({
+    path: '/confirm',
+    query: { redirect: router.currentRoute.value.fullPath },
+  })
 }
 </script>
 <template>
   <div class="max-w-sm mx-auto mt-10">
     <form @submit.prevent="signInWithPassword">
-      <input
+      <UInput
         v-model="email"
         type="email"
         placeholder="Enter your email"
         required
         autofocus
-        class="input input-bordered w-full mb-4"
+        class="w-full mb-4"
       />
-      <input
+      <UInput
         v-model="password"
         type="password"
         placeholder="Enter your password"
         required
         autocomplete="current-password"
-        class="input input-bordered w-full mb-4"
+        class="w-full mb-4"
       />
-      <button class="btn btn-primary w-full mt-4" type="submit">
+      <UButton class="w-full mt-4" type="submit">
         Sign In with E-Mail
-      </button>
-      <div v-if="loginError" class="alert alert-error mt-4">{{ loginError }}</div>
+      </UButton>
+      <div v-if="loginError" role="alert" class="rounded-md bg-error/10 p-4 text-error mt-4">{{ loginError }}</div>
     </form>
   </div>
 </template>

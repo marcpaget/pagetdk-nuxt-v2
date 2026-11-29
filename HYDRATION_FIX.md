@@ -37,7 +37,7 @@ Wrapped problematic components in `<ClientOnly>` to skip server-side rendering:
 ### 3. Profile Date Display (`/app/pages/profile.vue`)
 ```vue
 <ClientOnly>
-  <p class="text-base-content/70">
+  <p class="text-muted">
     Last sign in:
     {{
       user?.last_sign_in_at
