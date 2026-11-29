@@ -74,7 +74,7 @@
     "playwright": "^1.65.1",
     "playwright-core": "^1.65.1",
     "tsx": "^4.23.15",
-    "typescript": "<7",
+    "typescript": "6.0.3",
     "vitest": "^5.1.0",
     "vue-tsc": "^3.3.14"
   },
@@ -118,13 +118,12 @@
   },
   "overrides": {
     "@vercel/nft": "^0.27.4",
-    "typescript": "7.0.2",
     "@nuxt/content": {
       "zod": "4.6.7"
     },
     "minimatch": "11.0.4",
     "postcss-selector-parser": "6.1.5",
-    "typescript": "<7"
+    "typescript": "$typescript"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
