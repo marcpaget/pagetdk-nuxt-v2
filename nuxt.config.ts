@@ -244,6 +244,9 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    dev: {
+      sourcemap: { css: enableSourceMaps },
+    },
     optimizeDeps: {
       include: ['@plausible-analytics/tracker', 'web-haptics/vue'],
     },
@@ -294,15 +297,8 @@ export default defineNuxtConfig({
 
   hooks: {
     'vite:extendConfig'(config) {
-      // Nuxt still supplies the legacy option; preserve its value using Vite's current API.
-      if (config.css?.devSourcemap !== undefined) {
-        config.dev ??= {}
-        if (typeof config.dev.sourcemap !== 'boolean') {
-          config.dev.sourcemap ??= {}
-          config.dev.sourcemap.css ??= config.css.devSourcemap
-        }
-        delete config.css.devSourcemap
-      }
+      // Nuxt still adds the legacy option; Vite uses dev.sourcemap above.
+      if (config.css) delete config.css.devSourcemap
     },
     'pwa:beforeBuildServiceWorker'(options) {
       // Include optional prerender payloads in the main glob so SSR builds need no payload files.
