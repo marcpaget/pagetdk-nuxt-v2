@@ -1,94 +1,77 @@
-type RestCountry = {
-  flag?: {
-    url_png?: string
-    url_svg?: string
-  }
-  flags?: {
-    png?: string
-    svg?: string
-  }
-  name?: {
-    common?: string
-  }
-  names?: {
-    common?: string
-  }
-}
+import countries from 'i18n-iso-countries'
+import da from 'i18n-iso-countries/langs/da.json'
+import en from 'i18n-iso-countries/langs/en.json'
 
-type RestCountriesPage = {
-  data?: {
-    meta?: {
-      count?: number
-      more?: boolean
-    }
-    objects?: RestCountry[]
-  }
-}
+countries.registerLocale(da)
+countries.registerLocale(en)
 
-function getCountryName(country: RestCountry) {
-  return country?.names?.common || country?.name?.common || ''
-}
+// Afhængige områder og lignende, der ikke fungerer som quiz-svar
+const EXCLUDE = new Set([
+  'AX',
+  'AS',
+  'AI',
+  'AQ',
+  'AW',
+  'BM',
+  'BV',
+  'IO',
+  'KY',
+  'CX',
+  'CC',
+  'CK',
+  'CW',
+  'FK',
+  'FO',
+  'GF',
+  'PF',
+  'TF',
+  'GI',
+  'GL',
+  'GP',
+  'GU',
+  'GG',
+  'HM',
+  'HK',
+  'IM',
+  'JE',
+  'MO',
+  'MQ',
+  'YT',
+  'MS',
+  'NC',
+  'NU',
+  'NF',
+  'MP',
+  'PN',
+  'PR',
+  'RE',
+  'BL',
+  'SH',
+  'MF',
+  'PM',
+  'SX',
+  'GS',
+  'SJ',
+  'TK',
+  'TC',
+  'UM',
+  'VG',
+  'VI',
+  'WF',
+  'EH',
+  'BQ',
+])
 
-function getCountryFlag(country: RestCountry) {
-  return (
-    country?.flag?.url_png ||
-    country?.flag?.url_svg ||
-    country?.flags?.png ||
-    country?.flags?.svg ||
-    ''
-  )
-}
+export default defineEventHandler((event) => {
+  const { lang } = getQuery(event)
+  const locale = lang === 'da' ? 'da' : 'en'
 
-export default defineEventHandler(async () => {
-  const config = useRuntimeConfig()
-  const apiToken = config.restCountriesApiToken
+  setHeader(event, 'Cache-Control', 'public, max-age=86400')
 
-  if (!apiToken) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'NUXT_REST_COUNTRIES_API_TOKEN is not configured.',
-    })
-  }
-
-  const countries = []
-  let offset = 0
-  let more = true
-  const limit = 100
-
-  while (more) {
-    const payload = await $fetch<RestCountriesPage>(
-      'https://api.restcountries.com/countries/v5',
-      {
-        headers: {
-          Authorization: `Bearer ${apiToken}`,
-        },
-        query: {
-          limit,
-          offset,
-          response_fields: 'names.common,flag.url_png,flag.url_svg',
-        },
-      },
-    )
-
-    const objects = payload?.data?.objects || []
-    const meta = payload?.data?.meta
-
-    countries.push(
-      ...objects
-        .map((country) => ({
-          flag: getCountryFlag(country),
-          name: getCountryName(country),
-        }))
-        .filter((country) => country.flag && country.name),
-    )
-
-    more = Boolean(meta?.more)
-    offset += Number(meta?.count || objects.length)
-
-    if (objects.length === 0) {
-      break
-    }
-  }
-
-  return countries
+  return Object.entries(countries.getNames(locale, { select: 'official' }))
+    .filter(([code]) => !EXCLUDE.has(code))
+    .map(([code, name]) => ({
+      name,
+      flag: `/flags/${code.toLowerCase()}.svg`,
+    }))
 })

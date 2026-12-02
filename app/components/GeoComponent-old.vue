@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { computed, ref } from 'vue'
 //  Implement functionality to save the session data (e.g., speed, altitude, distance) to a database.
 
-import { useGeolocation } from "@vueuse/core";
+import { useGeolocation } from '@vueuse/core'
 
 // const options = {
 //     enableHighAccuracy: true,
@@ -10,7 +10,7 @@ import { useGeolocation } from "@vueuse/core";
 //     maximumAge: 0,
 // }
 // Lav chart over hastighed, højde, distance, max hastighed, tid, heading,
-// accuracy i Plotly/Chart.js eller lign. evt. vha. PrimeVue eller DaisyUI.
+// accuracy i Plotly/Chart.js eller lign. evt. vha. Nuxt UI.
 // Opsæt en knap til at starte og stoppe målingerne.
 // Lav mulighed for at generere pdf med info fra sessionen.
 // Lav mulighed for at gemme sessionen i en database.
@@ -18,59 +18,59 @@ import { useGeolocation } from "@vueuse/core";
 // Lav mulighed for holde skærm tændt under sessionen.
 // Fix UI
 
-const { coords, locatedAt, error, resume, pause } = useGeolocation();
+const { coords, locatedAt, error, resume, pause } = useGeolocation()
 const speedkmh = computed(() => {
-	if (coords.value.speed) {
-		return (coords.value.speed * 3.6).toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.speed) {
+    return (coords.value.speed * 3.6).toFixed(2)
+  }
+  return 0
+})
 const altitude = computed(() => {
-	if (coords.value.altitude) {
-		return coords.value.altitude.toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.altitude) {
+    return coords.value.altitude.toFixed(2)
+  }
+  return 0
+})
 const accurateAltitude = computed(() => {
-	if (coords.value.altitude) {
-		return coords.value.altitude.toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.altitude) {
+    return coords.value.altitude.toFixed(2)
+  }
+  return 0
+})
 const accuracy = computed(() => {
-	if (coords.value.accuracy) {
-		return coords.value.accuracy.toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.accuracy) {
+    return coords.value.accuracy.toFixed(2)
+  }
+  return 0
+})
 const heading = computed(() => {
-	if (coords.value.heading) {
-		return coords.value.heading.toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.heading) {
+    return coords.value.heading.toFixed(2)
+  }
+  return 0
+})
 
 // create a function to show maximum speed in km/h during the session
-let maxSpeed = 0;
+let maxSpeed = 0
 const maxSpeedkmh = computed(() => {
-	if (coords.value.speed) {
-		if (coords.value.speed > maxSpeed) {
-			maxSpeed = coords.value.speed;
-		}
-		return (maxSpeed * 3.6).toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.speed) {
+    if (coords.value.speed > maxSpeed) {
+      maxSpeed = coords.value.speed
+    }
+    return (maxSpeed * 3.6).toFixed(2)
+  }
+  return 0
+})
 
 // create function to show how many kilometers have been traveled during the session
-let distance = 0;
+let distance = 0
 const distancekm = computed(() => {
-	if (coords.value.speed) {
-		distance = distance + coords.value.speed;
-		return (distance / 1000).toFixed(2);
-	}
-	return 0;
-});
+  if (coords.value.speed) {
+    distance = distance + coords.value.speed
+    return (distance / 1000).toFixed(2)
+  }
+  return 0
+})
 </script>
 
 <template>
@@ -94,104 +94,104 @@ const distancekm = computed(() => {
             )
         }}</pre> -->
 
-  <div class="join join-vertical stats stats-vertical lg:stats-horizontal shadow bg-primary text-primary-content">
-    <div class="stat join-item">
-      <div class="stat-title">
+  <div class="grid rounded-xl overflow-hidden grid-cols-1 lg:grid-flow-col shadow bg-primary text-inverted">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Speed
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ speedkmh }}
       </div>
-      <div class="stat-desc">
+      <div class="text-xs opacity-70">
         KM/T
       </div>
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Max. Speed
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ maxSpeedkmh }}
       </div>
-      <div class="stat-desc">
+      <div class="text-xs opacity-70">
         KM/T
       </div>
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Max. Speed
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ maxSpeed }}
       </div>
-      <div class="stat-desc">
+      <div class="text-xs opacity-70">
         KM/T
       </div>
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Distance
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ distancekm }}
       </div>
-      <div class="stat-desc">
+      <div class="text-xs opacity-70">
         KM/T
       </div>
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Approx. altitude
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ altitude }}
       </div>
-      <div class="stat-desc">
+      <div class="text-xs opacity-70">
         M.O.H.
       </div>
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Accurate altitude
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ accurateAltitude }}
       </div>
-      <div class="stat-desc">
+      <div class="text-xs opacity-70">
         m.o.h.
       </div>
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Heading
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ heading }}
       </div>
-      <div class="stat-desc" />
+      <div class="text-xs opacity-70" />
     </div>
-    <div class="stat join-item">
-      <div class="stat-title">
+    <div class="px-6 py-4">
+      <div class="text-sm opacity-70">
         Accuracy
       </div>
-      <div class="stat-value">
+      <div class="text-4xl font-bold">
         {{ accuracy }}
       </div>
-      <div class="stat-desc" />
-      <div class="stat-actions">
-        <button
-          class="btn-success btn-sm btn"
+      <div class="text-xs opacity-70" />
+      <div class="mt-4">
+        <UButton
+
           @click="resume"
         >
           Start watch
-        </button>
-        <div class="stat-actions">
-          <button
-            class="btn-sm btn"
+        </UButton>
+        <div class="mt-4">
+          <UButton
+
             @click="pause"
           >
             Pause watch
-          </button>
+          </UButton>
         </div>
       </div>
     </div>

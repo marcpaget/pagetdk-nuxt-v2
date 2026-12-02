@@ -32,7 +32,6 @@
 - 🟩 [@vue/compiler-sfc@3.5.22](https://github.com/vuejs/core.git)
 - 🟩 [@vueuse/nuxt@13.9.0](https://github.com/vueuse/vueuse.git)
 - 🟩 [better-sqlite3@12.4.1](https://github.com/WiseLibs/better-sqlite3.git)
-- 🟩 [daisyui@5.1.23](https://github.com/saadeghi/daisyui.git)
 - 🟩 [mapbox-gl@3.15.0](https://github.com/mapbox/mapbox-gl-js.git)
 - 🟩 [nuxt@4.1.2](https://github.com/nuxt/nuxt.git)
 - 🟩 [nuxt-api-party@3.3.0](https://github.com/johannschopplich/nuxt-api-party.git)

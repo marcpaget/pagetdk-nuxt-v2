@@ -7,6 +7,7 @@ const enableSourceMaps = process.env.NUXT_ENABLE_SOURCEMAPS === 'true'
 const nitroPreset =
   process.env.NITRO_PRESET || (process.env.VERCEL ? 'vercel' : 'node-server')
 export default defineNuxtConfig({
+  debug: false,
   devtools: { enabled: process.env.NODE_ENV === 'development' },
   ui: {
     fonts: false,
@@ -42,6 +43,56 @@ export default defineNuxtConfig({
     '@nuxt/hints',
     '@nuxt/fonts',
   ],
+  fonts: {
+    provider: 'local',
+    families: [
+      {
+        name: 'Nunito Sans',
+        src: '/fonts/nunito-sans-latin-ext-wght-normal.woff2',
+        weight: '200 1000',
+        style: 'normal',
+        display: 'swap',
+        unicodeRange:
+          'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+      },
+      {
+        name: 'Nunito Sans',
+        src: '/fonts/nunito-sans-latin-wght-normal.woff2',
+        weight: '200 1000',
+        style: 'normal',
+        display: 'swap',
+        unicodeRange:
+          'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+      },
+      {
+        name: 'Nunito Sans',
+        src: '/fonts/nunito-sans-latin-ext-wght-italic.woff2',
+        weight: '200 1000',
+        style: 'italic',
+        display: 'swap',
+        unicodeRange:
+          'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+      },
+      {
+        name: 'Nunito Sans',
+        src: '/fonts/nunito-sans-latin-wght-italic.woff2',
+        weight: '200 1000',
+        style: 'italic',
+        display: 'swap',
+        unicodeRange:
+          'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+      },
+      {
+        name: 'Permanent Marker',
+        src: '/fonts/permanent-marker-latin-400-normal.woff2',
+        weight: '400',
+        style: 'normal',
+        display: 'swap',
+        unicodeRange:
+          'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+      },
+    ],
+  },
   plausible: {
     apiHost: 'https://plausible.deploycentral.xyz',
     proxy: true,
@@ -98,7 +149,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/main.css', '~/tailwind.css'],
+  css: ['~/assets/css/main.css'],
 
   app: {
     head: {
@@ -126,16 +177,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        {
-          rel: 'preconnect',
-          href: 'https://fonts.gstatic.com',
-          crossorigin: '',
-        },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Permanent+Marker&family=Quicksand:wght@400;500;600;700&display=swap',
-        },
       ],
     },
   },
@@ -203,12 +244,11 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    dev: {
+      sourcemap: { css: enableSourceMaps },
+    },
     optimizeDeps: {
-      include: [
-        '@plausible-analytics/tracker',
-        'web-haptics/vue',
-        'workbox-window',
-      ],
+      include: ['@plausible-analytics/tracker', 'web-haptics/vue'],
     },
     build: {
       chunkSizeWarningLimit: 1500, // Increased for icon/map libraries
@@ -255,17 +295,32 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-10-20',
 
+  hooks: {
+    'vite:extendConfig'(config) {
+      // Nuxt still adds the legacy option; Vite uses dev.sourcemap above.
+      if (config.css) delete config.css.devSourcemap
+    },
+    'pwa:beforeBuildServiceWorker'(options) {
+      // Include optional prerender payloads in the main glob so SSR builds need no payload files.
+      const patterns = options.generateSW.globPatterns ?? []
+      if (patterns.includes('**/_payload.json')) {
+        options.generateSW.globPatterns = patterns.filter(
+          (pattern) => pattern !== '**/_payload.json',
+        )
+        options.generateSW.globPatterns[0] =
+          '**/{*.{js,css,html,png,svg,ico,woff2},_payload.json}'
+      }
+    },
+  },
+
   // PWA Configuration
   pwa: {
     registerType: 'prompt',
-    workbox: {
+    maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+    generateSW: {
       // SSR pages are served by Nitro, not included in the precache manifest.
       navigateFallback: null,
-      maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-      globPatterns: [
-        '**/*.{js,css,html,png,svg,ico,woff2}',
-        // Remove _payload.json pattern to avoid warning
-      ],
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
       cleanupOutdatedCaches: true,
       runtimeCaching: [
         {
